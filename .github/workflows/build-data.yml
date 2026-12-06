@@ -11,11 +11,14 @@ permissions:
 jobs:
   zone:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 340
     strategy:
       fail-fast: false
+      max-parallel: 3          # al massimo tre zone insieme, per non sovraccaricare Geofabrik
       matrix:
-        zone: [italy, usa-northeast, usa-midwest, usa-south, usa-west]
+        zone: [italy, usa-northeast, usa-midwest, usa-south, usa-west,
+               eu-france-benelux, eu-germany, eu-alps, eu-iberia, eu-britain-ireland,
+               eu-nordic, eu-central, eu-balkans, eu-greece-islands, eu-east]
     steps:
       - uses: actions/checkout@v4
       - name: Strumenti
