@@ -25,7 +25,7 @@ jobs:
           python3 -c "import osmium; print('pyosmium ok')"
           osmium --version | head -1
       - name: Crea database ${{ matrix.zone }}
-        run: tools/build_zone.sh ${{ matrix.zone }}
+        run: bash tools/build_zone.sh ${{ matrix.zone }}
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.zone }}
