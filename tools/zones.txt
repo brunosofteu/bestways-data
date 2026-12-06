@@ -4,3 +4,13 @@ usa-northeast | north-america/us/connecticut north-america/us/maine north-americ
 usa-midwest | north-america/us/illinois north-america/us/indiana north-america/us/michigan north-america/us/ohio north-america/us/wisconsin north-america/us/iowa north-america/us/kansas north-america/us/minnesota north-america/us/missouri north-america/us/nebraska north-america/us/north-dakota north-america/us/south-dakota
 usa-south | north-america/us/delaware north-america/us/district-of-columbia north-america/us/florida north-america/us/georgia north-america/us/maryland north-america/us/north-carolina north-america/us/south-carolina north-america/us/virginia north-america/us/west-virginia north-america/us/alabama north-america/us/kentucky north-america/us/mississippi north-america/us/tennessee north-america/us/arkansas north-america/us/louisiana north-america/us/oklahoma north-america/us/texas north-america/us/puerto-rico
 usa-west | north-america/us/arizona north-america/us/colorado north-america/us/idaho north-america/us/montana north-america/us/nevada north-america/us/new-mexico north-america/us/utah north-america/us/wyoming north-america/us/alaska north-america/us/california north-america/us/hawaii north-america/us/oregon north-america/us/washington
+eu-france-benelux | europe/france europe/belgium europe/netherlands europe/luxembourg europe/monaco
+eu-germany | europe/germany
+eu-alps | europe/switzerland europe/austria europe/liechtenstein europe/slovenia
+eu-iberia | europe/spain europe/portugal europe/andorra europe/azores
+eu-britain-ireland | europe/great-britain europe/ireland-and-northern-ireland europe/isle-of-man europe/guernsey-jersey
+eu-nordic | europe/norway europe/sweden europe/finland europe/denmark europe/iceland europe/faroe-islands
+eu-central | europe/poland europe/czech-republic europe/slovakia europe/hungary
+eu-balkans | europe/croatia europe/bosnia-herzegovina europe/serbia europe/montenegro europe/kosovo europe/albania europe/macedonia europe/bulgaria europe/romania europe/moldova
+eu-greece-islands | europe/greece europe/cyprus europe/malta
+eu-east | europe/estonia europe/latvia europe/lithuania europe/belarus europe/ukraine
