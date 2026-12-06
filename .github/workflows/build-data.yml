@@ -1,0 +1,50 @@
+name: Database luoghi BestWays
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 2 3 * *'   # il 3 di ogni mese alle 02:17 UTC
+
+permissions:
+  contents: write
+
+jobs:
+  zone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        zone: [italy, usa-northeast, usa-midwest, usa-south, usa-west]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strumenti
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq osmium-tool
+          pip install --quiet osmium
+      - name: Crea database ${{ matrix.zone }}
+        run: tools/build_zone.sh ${{ matrix.zone }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.zone }}
+          path: out/${{ matrix.zone }}.db.gz
+          retention-days: 3
+
+  release:
+    needs: zone
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Pubblica la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -la dist
+          TAG="data-$(date +%Y%m%d-%H%M)"
+          gh release create "$TAG" dist/*.db.gz --repo "${{ github.repository }}" \
+            --title "Luoghi BestWays $(date +%Y-%m-%d)" --notes "Database dei luoghi (OpenStreetMap, ODbL)." --latest
