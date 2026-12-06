@@ -1,0 +1,9 @@
+# Filtro osmium: tiene solo i luoghi che servono a BestWays (punti e aree)
+nwr/shop
+nwr/amenity=restaurant,fast_food,cafe,bar,pub,biergarten,ice_cream,pharmacy,hospital,clinic,doctors,dentist,veterinary,fuel,charging_station,parking,motorcycle_parking,car_wash,atm,bank,post_office,police,townhall,toilets,drinking_water,recycling,cinema,theatre,nightclub,spa,public_bath,taxi,bus_station
+nwr/tourism=hotel,motel,guest_house,apartment,chalet,hostel,camp_site,caravan_site,museum,gallery,theme_park
+nwr/leisure=park,playground,fitness_centre,sports_centre,swimming_pool,water_park,sauna,spa,amusement_arcade,bowling_alley,ice_rink,track
+nwr/railway=station,halt,tram_stop
+nwr/public_transport=station
+n/highway=bus_stop
+n/emergency=defibrillator
