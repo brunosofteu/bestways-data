@@ -9,7 +9,38 @@ permissions:
   contents: write
 
 jobs:
+  # Fonti di arricchimento: Name Suggestion Index (marchi -> logo) e AllThePlaces (orari).
+  # Se falliscono, i database si creano lo stesso con i soli dati OpenStreetMap.
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Name Suggestion Index
+        run: |
+          mkdir -p sources nsi
+          cd nsi && npm pack name-suggestion-index@latest --silent && tar xzf name-suggestion-index-*.tgz && cd ..
+          python3 tools/prep_nsi.py nsi/package/dist/json/nsi.json sources/nsi_index.json.gz
+      - name: AllThePlaces
+        run: |
+          URL=$(curl -fsSL --retry 5 --retry-all-errors https://data.alltheplaces.xyz/runs/latest.json \
+                | python3 -c "import json,sys; print(json.load(sys.stdin)['output_url'])")
+          echo "Scarico $URL"
+          curl -fSL --retry 6 --retry-all-errors --retry-delay 30 --connect-timeout 30 -o atp.zip "$URL"
+          ls -la atp.zip
+          python3 tools/prep_atp.py atp.zip sources/atp.jsonl.gz
+          rm -f atp.zip
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sources
+          path: sources/
+          retention-days: 3
+
   zone:
+    needs: sources
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy:
@@ -27,6 +58,11 @@ jobs:
           sudo apt-get install -y -qq osmium-tool python3-pyosmium
           python3 -c "import osmium; print('pyosmium ok')"
           osmium --version | head -1
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: sources
+          path: sources
       - name: Crea database ${{ matrix.zone }}
         run: bash tools/build_zone.sh ${{ matrix.zone }}
       - uses: actions/upload-artifact@v4
@@ -48,7 +84,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ ! -d dist ] || [ -z "$(ls -A dist)" ]; then
+          if ! ls dist/*.db.gz >/dev/null 2>&1; then
             echo "Nessun database creato: apri i job 'zone' qui sopra per vedere l'errore."
             exit 1
           fi
