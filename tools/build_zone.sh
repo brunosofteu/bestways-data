@@ -20,7 +20,11 @@ for p in $PARTS; do
   FILTERED+=("work/$name.f.pbf")
 done
 [ ${#FILTERED[@]} -gt 0 ] || { echo "Nessun file per $ZONE"; exit 1; }
-python3 tools/build_db.py "$ZONE" "out/$ZONE.db" "${FILTERED[@]}"
+# Arricchimento (se le fonti sono state preparate dal job "sources")
+EXTRA=(--parts "$PARTS")
+[ -s sources/nsi_index.json.gz ] && EXTRA+=(--nsi sources/nsi_index.json.gz) || echo "(NSI non disponibile)"
+[ -s sources/atp.jsonl.gz ] && EXTRA+=(--atp sources/atp.jsonl.gz) || echo "(AllThePlaces non disponibile)"
+python3 tools/build_db.py "$ZONE" "out/$ZONE.db" "${FILTERED[@]}" "${EXTRA[@]}"
 rm -f work/*.f.pbf
 gzip -6 -f "out/$ZONE.db"
 ls -la out/
