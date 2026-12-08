@@ -34,12 +34,12 @@ KEEP = set(COLS) | {
     "opening_hours", "phone", "contact:phone", "contact:mobile", "website", "contact:website", "url",
     "wheelchair", "takeaway", "outdoor_seating", "craft", "office", "healthcare",
     "name:it", "name:en", "name:es", "name:fr", "name:de", "name:zh",
-    "source", "source:opening_hours",
+    "source", "source:opening_hours", "vending",
 }
 
 AMENITY = set("""restaurant fast_food cafe bar pub biergarten ice_cream pharmacy hospital clinic doctors dentist
 veterinary fuel charging_station parking motorcycle_parking car_wash atm bank post_office police townhall toilets
-drinking_water recycling cinema theatre nightclub spa public_bath taxi bus_station""".split())
+drinking_water recycling cinema theatre nightclub spa public_bath taxi bus_station parcel_locker""".split())
 TOURISM = set("hotel motel guest_house apartment chalet hostel camp_site caravan_site museum gallery theme_park".split())
 LEISURE = set("""park playground fitness_centre sports_centre swimming_pool water_park sauna spa amusement_arcade
 bowling_alley ice_rink track""".split())
@@ -62,6 +62,8 @@ def relevant(t):
     if t.get("highway") == "bus_stop":
         return True
     if t.get("emergency") == "defibrillator":
+        return True
+    if "parcel" in t.get("vending", ""):          # vecchio modo di mappare i locker
         return True
     return False
 
